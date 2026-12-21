@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Practical 3: Responsive Student Information Card (Unit 3: CSS) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Information Card</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #eef2f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .student-card {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 24px;
+      max-width: 620px;
+      width: 100%;
+      margin: 16px;
+      padding: 24px;
+      background-color: #ffffff;
+      border: 2px solid #1b365d;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(27, 54, 93, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .student-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 26px rgba(27, 54, 93, 0.22);
+      border-color: #2b6cb0;
+    }
+
+    .photo-wrapper {
+      flex-shrink: 0;
+    }
+
+    .student-photo {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 3px solid #2b6cb0;
+      padding: 4px;
+      background-color: #f7fafc;
+      display: block;
+    }
+
+    .student-info {
+      flex: 1;
+    }
+
+    .student-name {
+      margin: 0 0 8px 0;
+      font-size: 1.6rem;
+      color: #1b365d;
+    }
+
+    .course-badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 10px;
+      background-color: #ebf4ff;
+      color: #2b6cb0;
+      border: 1px solid #bee3f8;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .details-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: #4a5568;
+      line-height: 1.7;
+    }
+
+    .details-list strong {
+      color: #2d3748;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      .student-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .student-name {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="student-card">
+    <div class="photo-wrapper">
+      <img
+        class="student-photo"
+        alt="Student Photograph"
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='60' fill='%23dbeafe'/><circle cx='60' cy='45' r='22' fill='%231b365d'/><path d='M22 106c6-22 24-32 38-32s32 10 38 32' fill='%231b365d'/></svg>"
+      >
+    </div>
+    <div class="student-info">
+      <h1 class="student-name">Shubh</h1>
+      <span class="course-badge">B.Tech &bull; Computer Science &amp; Engineering</span>
+      <ul class="details-list">
+        <li><strong>University:</strong> Rungta International Skills University, Bhilai</li>
+        <li><strong>Course Code:</strong> RU-100-01-00002-V2</li>
+        <li><strong>Subject:</strong> Web Development: HTML, CSS, and JavaScript</li>
+        <li><strong>Semester:</strong> 1st Year / Semester I</li>
+      </ul>
+    </div>
+  </article>
+</body>
+</html>
